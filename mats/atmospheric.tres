@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3a1vn2f0pydj"]
+
+[ext_resource type="Shader" uid="uid://bcq8ws41p35pb" path="res://mats/atmospheric.gdshader" id="1_aqmvg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_aqmvg")
+shader_parameter/atmoColor = Vector4(0.28, 0.51, 0.8, 1)
+shader_parameter/intensity = 2.70000004023324
+shader_parameter/scatterPower = 1.60000002384192

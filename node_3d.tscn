@@ -1,0 +1,318 @@
+[gd_scene format=3 uid="uid://b7brcswp6neop"]
+
+[ext_resource type="PackedScene" uid="uid://dmj2j2jtahwaf" path="res://planet.tscn" id="1_a202f"]
+[ext_resource type="Script" uid="uid://cj8hbwc5520x0" path="res://floatingorigin.gd" id="1_jka67"]
+[ext_resource type="Script" uid="uid://g4wg84i37jce" path="res://planet_noise.gd" id="2_a0tk4"]
+[ext_resource type="Script" uid="uid://delbr8ecwjecu" path="res://PlanetData.gd" id="3_r3fl7"]
+[ext_resource type="Script" uid="uid://c6uigm1hj1mce" path="res://character_body_3d.gd" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://dtmru40c4x4j2" path="res://fpscounter.gd" id="6_i5arm"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_a0tk4"]
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("PanoramaSkyMaterial_a0tk4")
+
+[sub_resource type="Environment" id="Environment_r3fl7"]
+background_mode = 2
+sky = SubResource("Sky_a0tk4")
+tonemap_mode = 1
+tonemap_exposure = 2.3
+tonemap_white = 2.5
+
+[sub_resource type="Gradient" id="Gradient_wc5p8"]
+offsets = PackedFloat32Array(0.20253165, 0.39873418, 0.46835443, 0.84810126, 1)
+colors = PackedColorArray(0, 0, 0.36862746, 1, 0.83287734, 0.7299761, 0.5397905, 1, 0.24978021, 0.49363887, 3.85046e-07, 1, 0.51478237, 0.3676868, 0.19621405, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jsk3o"]
+gradient = SubResource("Gradient_wc5p8")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4arys"]
+frequency = 0.0036
+
+[sub_resource type="Resource" id="Resource_6iypd"]
+script = ExtResource("2_a0tk4")
+minHeight = 0.37
+noise = SubResource("FastNoiseLite_4arys")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tereu"]
+
+[sub_resource type="Resource" id="Resource_cdqbm"]
+script = ExtResource("2_a0tk4")
+displacementMult = 0.01
+minHeight = 0.0
+noise = SubResource("FastNoiseLite_tereu")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_imku0"]
+noise_type = 2
+seed = 2
+fractal_type = 2
+fractal_gain = 0.21
+
+[sub_resource type="Resource" id="Resource_wlxy5"]
+script = ExtResource("2_a0tk4")
+displacementMult = 0.86
+minHeight = 0.44
+noise = SubResource("FastNoiseLite_imku0")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_3v7ru"]
+script = ExtResource("3_r3fl7")
+planet_color = SubResource("GradientTexture1D_jsk3o")
+planet_noise = Array[ExtResource("2_a0tk4")]([SubResource("Resource_6iypd"), SubResource("Resource_cdqbm"), SubResource("Resource_wlxy5")])
+radius = 203
+SOIradius = 1264
+gravity = 6
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cdqbm"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.21568628, 0.65882355, 1, 0.12156863)
+
+[sub_resource type="SphereMesh" id="SphereMesh_imku0"]
+
+[sub_resource type="Gradient" id="Gradient_wlxy5"]
+offsets = PackedFloat32Array(0.39179105, 0.78731346)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3v7ru"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tcnuu"]
+noise = SubResource("FastNoiseLite_3v7ru")
+color_ramp = SubResource("Gradient_wlxy5")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuemg"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(1, 1, 1, 0.7176471)
+albedo_texture = SubResource("NoiseTexture2D_tcnuu")
+uv1_triplanar = true
+
+[sub_resource type="Gradient" id="Gradient_i0g27"]
+offsets = PackedFloat32Array(0.75, 0.8358209, 0.9067164, 0.9477612, 1)
+colors = PackedColorArray(0.5738739, 0.48686248, 0.47015268, 1, 0, 0, 0, 0, 0.50680643, 0.4834988, 0.41479766, 1, 0.5058824, 0.48235294, 0.41568628, 0, 0.5058824, 0.48235294, 0.41568628, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ealrb"]
+gradient = SubResource("Gradient_i0g27")
+fill_from = Vector2(1, 0.7171717)
+fill_to = Vector2(1, 0.2929293)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsnrv"]
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = SubResource("GradientTexture2D_ealrb")
+metallic_specular = 0.0
+roughness = 0.34
+
+[sub_resource type="TorusMesh" id="TorusMesh_lggff"]
+inner_radius = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a0tk4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r3fl7"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="Gradient" id="Gradient_tcnuu"]
+offsets = PackedFloat32Array(0, 0.14873418, 1)
+colors = PackedColorArray(0.31616732, 0.31616735, 0.31616735, 1, 0.24477637, 0.2447764, 0.24477637, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tuemg"]
+gradient = SubResource("Gradient_tcnuu")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_i0g27"]
+frequency = 0.0105
+
+[sub_resource type="Resource" id="Resource_ealrb"]
+script = ExtResource("2_a0tk4")
+displacementMult = 0.63
+minHeight = 0.36
+noise = SubResource("FastNoiseLite_i0g27")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jsnrv"]
+seed = 23
+
+[sub_resource type="Resource" id="Resource_lggff"]
+script = ExtResource("2_a0tk4")
+displacementMult = 0.48
+minHeight = 0.55
+noise = SubResource("FastNoiseLite_jsnrv")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s0gvp"]
+seed = 4
+frequency = 0.0002
+offset = Vector3(98.04, -262.14, 126.21)
+fractal_octaves = 1
+fractal_lacunarity = 1.08
+fractal_gain = -0.03
+
+[sub_resource type="Resource" id="Resource_vxd74"]
+script = ExtResource("2_a0tk4")
+displacementMult = 0.05
+minHeight = 0.09
+noise = SubResource("FastNoiseLite_s0gvp")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dhlwf"]
+seed = 6
+frequency = 0.0067
+
+[sub_resource type="Resource" id="Resource_5t8nk"]
+script = ExtResource("2_a0tk4")
+displacementMult = 0.6
+minHeight = 0.48
+noise = SubResource("FastNoiseLite_dhlwf")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j3e5s"]
+noise_type = 2
+fractal_weighted_strength = 0.56
+cellular_distance_function = 1
+
+[sub_resource type="Resource" id="Resource_nu31w"]
+script = ExtResource("2_a0tk4")
+minHeight = 0.03
+noise = SubResource("FastNoiseLite_j3e5s")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_obt1j"]
+script = ExtResource("3_r3fl7")
+planet_color = SubResource("GradientTexture1D_tuemg")
+planet_noise = Array[ExtResource("2_a0tk4")]([SubResource("Resource_ealrb"), SubResource("Resource_lggff"), SubResource("Resource_vxd74"), SubResource("Resource_5t8nk"), SubResource("Resource_nu31w")])
+radius = 72
+SOIradius = 359
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="Gradient" id="Gradient_2yde8"]
+colors = PackedColorArray(1, 1, 1, 1, 0.9999997, 0.8735259, 0.6068513, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_id0nj"]
+gradient = SubResource("Gradient_2yde8")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1q667"]
+noise_type = 2
+frequency = 0.0559
+fractal_weighted_strength = 0.89
+
+[sub_resource type="Resource" id="Resource_ype4i"]
+script = ExtResource("2_a0tk4")
+minHeight = 0.03
+noise = SubResource("FastNoiseLite_1q667")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_riyl1"]
+script = ExtResource("3_r3fl7")
+planet_color = SubResource("GradientTexture1D_id0nj")
+planet_noise = Array[ExtResource("2_a0tk4")]([SubResource("Resource_ype4i")])
+radius = 2000
+isStar = true
+SOIradius = 5413
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[node name="Node3D" type="Node3D" unique_id=183136228 node_paths=PackedStringArray("player")]
+script = ExtResource("1_jka67")
+player = NodePath("CharacterBody3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1017674775]
+environment = SubResource("Environment_r3fl7")
+
+[node name="Waterland" parent="." unique_id=1382822654 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1784263, 0, 1.3145292)
+planet_data = SubResource("Resource_3v7ru")
+
+[node name="Atmo" type="Node3D" parent="Waterland" unique_id=1263033430]
+transform = Transform3D(550, 0, 0, 0, 550, 0, 0, 0, 550, 0, 0, 0)
+
+[node name="AtmoInner" type="MeshInstance3D" parent="Waterland/Atmo" unique_id=2110706923]
+material_override = SubResource("StandardMaterial3D_cdqbm")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="Clouds" type="MeshInstance3D" parent="Waterland/Atmo" unique_id=1922754008]
+transform = Transform3D(0.976, 0, 0, 0, 0.976, 0, 0, 0, 0.976, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_tuemg")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="AtmoInner2" type="MeshInstance3D" parent="Waterland/Atmo" unique_id=2074517445]
+transform = Transform3D(1.13, 0, 0, 0, 1.13, 0, 0, 0, 1.13, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cdqbm")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="AtmoInner3" type="MeshInstance3D" parent="Waterland/Atmo" unique_id=198230086]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cdqbm")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="Ring" type="MeshInstance3D" parent="Waterland" unique_id=1613302171]
+transform = Transform3D(461.6417, 0.00038160238, -21.935572, -179.68802, 0.0008985042, 125.95705, 67.81648, -0.00021695551, 483.05878, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+cast_shadow = 2
+mesh = SubResource("TorusMesh_lggff")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1639693389]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 5.6701927, 2.6155186, 1.4134386)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=809362698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5645943, 0)
+mesh = SubResource("BoxMesh_a202f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1488667739]
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1179792918]
+transform = Transform3D(-0.48227352, -0.41275105, -0.77268934, 0, 0.8820447, -0.4711659, 0.87602067, -0.22723083, -0.4253868, 1080.3002, 560.63116, 656.8411)
+script = ExtResource("4_r3fl7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1969179340]
+mesh = SubResource("CapsuleMesh_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1478900683]
+shape = SubResource("ConvexPolygonShape3D_r3fl7")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=226040605]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=2084004155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42440856, 0)
+far = 40000.0
+
+[node name="Slabofrock" parent="." unique_id=2144989123 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 996.23065, 600.42993, 685.8113)
+planet_data = SubResource("Resource_obt1j")
+
+[node name="Brightplasma" parent="." unique_id=579400168 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10491.222, 3002.951, 5400.8975)
+planet_data = SubResource("Resource_riyl1")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Brightplasma" unique_id=701346807]
+light_energy = 23.901
+light_indirect_energy = 3.139
+light_size = 0.426
+light_cull_mask = 4294966273
+shadow_enabled = true
+omni_range = 90000.0
+omni_attenuation = 0.109
+
+[node name="Control" type="Control" parent="." unique_id=1171451841]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1918777806]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FPS"
+script = ExtResource("6_i5arm")

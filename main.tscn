@@ -1,0 +1,728 @@
+[gd_scene format=3 uid="uid://ck8okjfk3hm4j"]
+
+[ext_resource type="Script" uid="uid://c6uigm1hj1mce" path="res://character_body_3d.gd" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://cj8hbwc5520x0" path="res://floatingorigin.gd" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dmj2j2jtahwaf" path="res://planet.tscn" id="3_272bh"]
+[ext_resource type="Script" uid="uid://g4wg84i37jce" path="res://planet_noise.gd" id="4_5vw27"]
+[ext_resource type="Script" uid="uid://delbr8ecwjecu" path="res://PlanetData.gd" id="5_kek77"]
+[ext_resource type="Script" uid="uid://dtmru40c4x4j2" path="res://fpscounter.gd" id="6_7mycd"]
+[ext_resource type="Shader" uid="uid://bcq8ws41p35pb" path="res://mats/atmospheric.gdshader" id="7_5vw27"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a0tk4"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r3fl7"]
+points = PackedVector3Array(-0.12520654, -0.532801, -0.4805069, 0.022783129, 0.4760704, 0.49888408, 0.16971254, 0.5591441, 0.46417162, 0.23105091, -0.8035912, 0.32045516, 0.40741014, 0.651043, -0.24352328, -0.4827893, 0.59484255, 0.082213186, -0.3628679, -0.68231165, 0.2896967, 0.46904355, -0.65452886, -0.06627126, -0.12744367, 0.8427015, -0.33810276, -0.39343542, -0.6839421, -0.24471663, 0.43825462, 0.62330925, 0.20084947, 0.0841477, 0.977454, 0.11479468, -0.06820232, -0.9764576, -0.12927033, 0.20054972, -0.56312895, -0.4514544, -0.18552664, 0.59545326, -0.4534751, -0.27336287, 0.59226835, 0.40775412, -0.0069364863, -0.47682306, 0.49966025, 0.37582088, -0.5886136, 0.31695515, 0.111579016, 0.5630594, -0.48117727, -0.41725034, 0.5278656, -0.27049688, -0.48454633, -0.59697217, -0.06650971, -0.27974695, 0.90856135, 0.05333608, -0.25019687, -0.8807117, 0.20531891, 0.263647, -0.90277094, -0.1273943, 0.29336792, 0.8715263, -0.15719566, 0.3734115, -0.5263189, -0.32824618, 0.4996626, 0.47664148, -0.0068885577, 0.053105574, 0.8750009, 0.32470253, -0.15454252, -0.5908538, 0.4658794, -0.09727988, -0.7823577, -0.39818847, -0.3876489, -0.49817133, 0.31564978, -0.30067965, -0.58799505, -0.38890144)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_a0tk4"]
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("PanoramaSkyMaterial_a0tk4")
+
+[sub_resource type="Environment" id="Environment_r3fl7"]
+background_mode = 2
+sky = SubResource("Sky_a0tk4")
+tonemap_mode = 1
+tonemap_exposure = 2.3
+tonemap_white = 2.5
+
+[sub_resource type="Gradient" id="Gradient_xuqvo"]
+colors = PackedColorArray(1, 1, 1, 1, 0.9999997, 0.8735259, 0.6068513, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qsp4k"]
+gradient = SubResource("Gradient_xuqvo")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kq58d"]
+noise_type = 2
+frequency = 0.0559
+fractal_weighted_strength = 0.89
+
+[sub_resource type="Resource" id="Resource_seu75"]
+script = ExtResource("4_5vw27")
+minHeight = 0.03
+noise = SubResource("FastNoiseLite_kq58d")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_htxhm"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_qsp4k")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_seu75")])
+planetquote = "On some icarus ts"
+nameplanet = "Brightplasma"
+radius = 2000
+isStar = true
+SOIradius = 5413
+gravity = 10
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kek77"]
+render_priority = 0
+shader = ExtResource("7_5vw27")
+shader_parameter/atmoColor = Vector4(0.46, 0.49, 0.58, 1)
+shader_parameter/intensity = 2.30000003427276
+shader_parameter/scatterPower = 3.40000005066408
+
+[sub_resource type="SphereMesh" id="SphereMesh_4c57u"]
+
+[sub_resource type="Gradient" id="Gradient_jq2sk"]
+offsets = PackedFloat32Array(0, 0.8227848, 1)
+colors = PackedColorArray(0.2357319, 0.23573193, 0.2357319, 1, 0.49367088, 0.49367088, 0.49367088, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4k2k6"]
+gradient = SubResource("Gradient_jq2sk")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0rl1p"]
+frequency = 0.0063
+
+[sub_resource type="Resource" id="Resource_ok6jj"]
+script = ExtResource("4_5vw27")
+minHeight = 0.2
+noise = SubResource("FastNoiseLite_0rl1p")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_facbu"]
+
+[sub_resource type="Resource" id="Resource_b1qrp"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.03
+minHeight = 0.09
+noise = SubResource("FastNoiseLite_facbu")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_come4"]
+seed = 89
+
+[sub_resource type="Resource" id="Resource_h8e4i"]
+script = ExtResource("4_5vw27")
+minHeight = 0.36
+noise = SubResource("FastNoiseLite_come4")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_4lmeg"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_4k2k6")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_ok6jj"), SubResource("Resource_b1qrp"), SubResource("Resource_h8e4i")])
+planetquote = "Sunburn much?"
+nameplanet = "Firock"
+radius = 125
+SOIradius = 545
+gravity = 2
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="Gradient" id="Gradient_5vw27"]
+offsets = PackedFloat32Array(0.01898734, 0.4778481, 0.9683544, 0.9968355)
+colors = PackedColorArray(0.5363064, 0.47046214, 0.13833472, 1, 0.84544164, 0.7487717, 0.26945493, 1, 1, 1, 1, 1, 0.46601188, 0.35882166, 0.16792777, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kek77"]
+gradient = SubResource("Gradient_5vw27")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_efxa6"]
+seed = 18
+
+[sub_resource type="Resource" id="Resource_dg77c"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.61
+minHeight = 0.38
+noise = SubResource("FastNoiseLite_efxa6")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ycdy4"]
+seed = 889
+frequency = 0.005
+fractal_octaves = 6
+fractal_gain = 0.74
+
+[sub_resource type="Resource" id="Resource_vivmo"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.28
+minHeight = 0.17
+noise = SubResource("FastNoiseLite_ycdy4")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_2cqfq"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_kek77")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_dg77c"), SubResource("Resource_vivmo")])
+planetquote = "It's a metaphor name"
+nameplanet = "Pisskiln"
+radius = 195
+SOIradius = 978
+gravity = 5
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vw27"]
+render_priority = 0
+shader = ExtResource("7_5vw27")
+shader_parameter/atmoColor = Vector4(0.54, 0.52, 0.16, 1)
+shader_parameter/intensity = 2.70000004023324
+shader_parameter/scatterPower = 1.60000002384192
+
+[sub_resource type="SphereMesh" id="SphereMesh_imku0"]
+rings = 40
+
+[sub_resource type="Shader" id="Shader_5vw27"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.6.3.stable.mono's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+varying vec3 uv1_triplanar_pos;
+
+uniform float uv1_blend_sharpness : hint_range(0.0, 150.0, 0.001);
+varying vec3 uv1_power_normal;
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	vec3 normal = NORMAL;
+
+	TANGENT = vec3(0.0, 0.0, -1.0) * abs(normal.x);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.y);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.z);
+	TANGENT = normalize(TANGENT);
+
+	BINORMAL = vec3(0.0, 1.0, 0.0) * abs(normal.x);
+	BINORMAL += vec3(0.0, 0.0, -1.0) * abs(normal.y);
+	BINORMAL += vec3(0.0, 1.0, 0.0) * abs(normal.z);
+	BINORMAL = normalize(BINORMAL);
+
+	// UV1 Triplanar: Enabled
+	uv1_power_normal = pow(abs(NORMAL), vec3(uv1_blend_sharpness));
+	uv1_triplanar_pos = VERTEX * uv1_scale + uv1_offset + (TIME / 50.0);
+	uv1_power_normal /= dot(uv1_power_normal, vec3(1.0));
+	uv1_triplanar_pos *= vec3(1.0, -1.0, 1.0);
+}
+
+vec4 triplanar_texture(sampler2D p_sampler, vec3 p_weights, vec3 p_triplanar_pos) {
+	vec4 samp = vec4(0.0);
+	samp += texture(p_sampler, p_triplanar_pos.xy) * p_weights.z;
+	samp += texture(p_sampler, p_triplanar_pos.xz) * p_weights.y;
+	samp += texture(p_sampler, p_triplanar_pos.zy * vec2(-1.0, 1.0)) * p_weights.x;
+	return samp;
+}
+
+void fragment() {
+	vec4 albedo_tex = triplanar_texture(texture_albedo, uv1_power_normal, uv1_triplanar_pos);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(triplanar_texture(texture_metallic, uv1_power_normal, uv1_triplanar_pos), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(triplanar_texture(texture_roughness, uv1_power_normal, uv1_triplanar_pos), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_4c57u"]
+colors = PackedColorArray(0.39509663, 0.3952155, 0.059338517, 1, 1, 1, 0.5921569, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_w48qg"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vivmo"]
+noise = SubResource("FastNoiseLite_w48qg")
+color_ramp = SubResource("Gradient_4c57u")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4c57u"]
+render_priority = 0
+shader = SubResource("Shader_5vw27")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vivmo")
+shader_parameter/albedo_texture_size = Vector2i(512, 512)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_blend_sharpness = 2.25600010716
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(-0.07, 0.63, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0.46, 0)
+
+[sub_resource type="Gradient" id="Gradient_7mycd"]
+offsets = PackedFloat32Array(0.20253165, 0.39873418, 0.46835443, 0.84810126, 1)
+colors = PackedColorArray(0, 0, 0.36862746, 1, 0.83287734, 0.7299761, 0.5397905, 1, 0.24978021, 0.49363887, 3.85046e-07, 1, 0.51478237, 0.3676868, 0.19621405, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_272bh"]
+gradient = SubResource("Gradient_7mycd")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5vw27"]
+frequency = 0.0036
+
+[sub_resource type="Resource" id="Resource_kek77"]
+script = ExtResource("4_5vw27")
+minHeight = 0.37
+noise = SubResource("FastNoiseLite_5vw27")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4c57u"]
+
+[sub_resource type="Resource" id="Resource_efxa6"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.01
+minHeight = 0.0
+noise = SubResource("FastNoiseLite_4c57u")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dg77c"]
+noise_type = 2
+seed = 2
+fractal_type = 2
+fractal_gain = 0.21
+
+[sub_resource type="Resource" id="Resource_ycdy4"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.86
+minHeight = 0.44
+noise = SubResource("FastNoiseLite_dg77c")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_w48qg"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_272bh")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_kek77"), SubResource("Resource_efxa6"), SubResource("Resource_ycdy4")])
+planetquote = "\"Full of Blue\""
+nameplanet = "Waterland"
+radius = 203
+SOIradius = 1264
+gravity = 6
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+render_priority = 0
+shader = ExtResource("7_5vw27")
+shader_parameter/atmoColor = Vector4(0.27, 0.46, 0.65, 1)
+shader_parameter/intensity = 2.10000003129252
+shader_parameter/scatterPower = 1.60000002384192
+
+[sub_resource type="Gradient" id="Gradient_i0g27"]
+offsets = PackedFloat32Array(0.75, 0.8358209, 0.9067164, 0.9477612, 1)
+colors = PackedColorArray(0.5738739, 0.48686248, 0.47015268, 1, 0, 0, 0, 0, 0.50680643, 0.4834988, 0.41479766, 1, 0.5058824, 0.48235294, 0.41568628, 0, 0.5058824, 0.48235294, 0.41568628, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ealrb"]
+gradient = SubResource("Gradient_i0g27")
+fill_from = Vector2(1, 0.7171717)
+fill_to = Vector2(1, 0.2929293)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsnrv"]
+transparency = 1
+depth_draw_mode = 1
+albedo_texture = SubResource("GradientTexture2D_ealrb")
+metallic_specular = 0.0
+roughness = 0.34
+
+[sub_resource type="TorusMesh" id="TorusMesh_lggff"]
+inner_radius = 0.8
+
+[sub_resource type="Gradient" id="Gradient_vivmo"]
+offsets = PackedFloat32Array(0, 0.14873418, 1)
+colors = PackedColorArray(0.31616732, 0.31616735, 0.31616735, 1, 0.24477637, 0.2447764, 0.24477637, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2cqfq"]
+gradient = SubResource("Gradient_vivmo")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yaehf"]
+frequency = 0.0105
+
+[sub_resource type="Resource" id="Resource_074og"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.63
+minHeight = 0.36
+noise = SubResource("FastNoiseLite_yaehf")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cegan"]
+seed = 23
+
+[sub_resource type="Resource" id="Resource_82xsv"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.48
+minHeight = 0.55
+noise = SubResource("FastNoiseLite_cegan")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_getpj"]
+seed = 4
+frequency = 0.0002
+offset = Vector3(98.04, -262.14, 126.21)
+fractal_octaves = 1
+fractal_lacunarity = 1.08
+fractal_gain = -0.03
+
+[sub_resource type="Resource" id="Resource_ryguw"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.05
+minHeight = 0.09
+noise = SubResource("FastNoiseLite_getpj")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d13ii"]
+seed = 6
+frequency = 0.0067
+
+[sub_resource type="Resource" id="Resource_1u8w0"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.6
+minHeight = 0.48
+noise = SubResource("FastNoiseLite_d13ii")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0odxb"]
+noise_type = 2
+fractal_weighted_strength = 0.56
+cellular_distance_function = 1
+
+[sub_resource type="Resource" id="Resource_lswn8"]
+script = ExtResource("4_5vw27")
+minHeight = 0.03
+noise = SubResource("FastNoiseLite_0odxb")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_a6jrf"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_2cqfq")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_074og"), SubResource("Resource_82xsv"), SubResource("Resource_ryguw"), SubResource("Resource_1u8w0"), SubResource("Resource_lswn8")])
+planetquote = "Rocky terrain"
+nameplanet = "Slabofrock"
+radius = 72
+SOIradius = 359
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="Gradient" id="Gradient_272bh"]
+offsets = PackedFloat32Array(0.060126584, 0.17721519, 0.50949365, 0.8322785)
+colors = PackedColorArray(0.5982396, 0.36474246, 0.24471185, 1, 0.6031852, 0.36819735, 0.24742809, 1, 0.48684037, 0.41214776, 0.37372, 1, 0.5191619, 0.5191619, 0.5191619, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5vw27"]
+gradient = SubResource("Gradient_272bh")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kek77"]
+seed = 5
+frequency = 0.0085
+
+[sub_resource type="Resource" id="Resource_4c57u"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.33
+minHeight = 0.32
+noise = SubResource("FastNoiseLite_kek77")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vivmo"]
+
+[sub_resource type="Resource" id="Resource_yaehf"]
+script = ExtResource("4_5vw27")
+displacementMult = 0.01
+minHeight = 0.16
+noise = SubResource("FastNoiseLite_vivmo")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_cegan"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_5vw27")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_4c57u"), SubResource("Resource_yaehf")])
+planetquote = "Rusty and Dusty"
+nameplanet = "Rustdust"
+radius = 175
+SOIradius = 750
+gravity = 4
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_82xsv"]
+render_priority = 0
+shader = ExtResource("7_5vw27")
+shader_parameter/atmoColor = Vector4(0.58, 0.27, 0.07, 1)
+shader_parameter/intensity = 2.10000003129252
+shader_parameter/scatterPower = 1.60000002384192
+
+[sub_resource type="Gradient" id="Gradient_kek77"]
+colors = PackedColorArray(1, 0.658638, 0.6353185, 1, 1, 0.38434312, 0.45841104, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4c57u"]
+gradient = SubResource("Gradient_kek77")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2cqfq"]
+noise_type = 2
+frequency = 0.1026
+fractal_weighted_strength = 0.89
+
+[sub_resource type="Resource" id="Resource_getpj"]
+script = ExtResource("4_5vw27")
+minHeight = 0.03
+noise = SubResource("FastNoiseLite_2cqfq")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_d13ii"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_4c57u")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_getpj")])
+planetquote = "Small and red icarus"
+nameplanet = "Smallred"
+radius = 1500
+isStar = true
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1u8w0"]
+render_priority = 0
+shader = ExtResource("7_5vw27")
+shader_parameter/atmoColor = Vector4(1.54, 0.63, 0.77, 1)
+shader_parameter/intensity = 1.20000001788144
+shader_parameter/scatterPower = 12.500000186265
+
+[sub_resource type="Gradient" id="Gradient_0odxb"]
+colors = PackedColorArray(0.7607843, 0.972549, 0.972549, 1, 0.3241426, 0.7133456, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lswn8"]
+gradient = SubResource("Gradient_0odxb")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a6jrf"]
+noise_type = 2
+frequency = 0.0236
+fractal_type = 2
+fractal_weighted_strength = 0.89
+
+[sub_resource type="Resource" id="Resource_xuqvo"]
+script = ExtResource("4_5vw27")
+minHeight = 0.03
+noise = SubResource("FastNoiseLite_a6jrf")
+metadata/_custom_type_script = "uid://g4wg84i37jce"
+
+[sub_resource type="Resource" id="Resource_qsp4k"]
+script = ExtResource("5_kek77")
+planet_color = SubResource("GradientTexture1D_lswn8")
+planet_noise = Array[ExtResource("4_5vw27")]([SubResource("Resource_xuqvo")])
+planetquote = "That blue is spookyyy"
+nameplanet = "Scaryblue"
+radius = 2100
+isStar = true
+SOIradius = 5000
+metadata/_custom_type_script = "uid://delbr8ecwjecu"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kq58d"]
+render_priority = 0
+shader = ExtResource("7_5vw27")
+shader_parameter/atmoColor = Vector4(0.26, 1.18, 1.8, 1)
+shader_parameter/intensity = 1.10000001639132
+shader_parameter/scatterPower = 5.100000075996119
+
+[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_272bh"]
+font_size = 9
+
+[node name="Main" type="Node3D" unique_id=1842253702]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1179792918]
+transform = Transform3D(-0.48227352, -0.41275105, -0.77268934, 0, 0.8820447, -0.4711659, 0.87602067, -0.22723083, -0.4253868, 13162.385, 2596.7407, -2768.541)
+script = ExtResource("1_lquwl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1969179340]
+mesh = SubResource("CapsuleMesh_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1478900683]
+shape = SubResource("ConvexPolygonShape3D_r3fl7")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=226040605]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=2084004155]
+transform = Transform3D(1, 0, 0, 0, 0.92892593, 0.37026563, 0, -0.37026563, 0.92892593, 4.5634806e-08, 2.4529183, 2.027531)
+far = 40000.0
+
+[node name="GameWorld" type="Node3D" parent="." unique_id=183136228 node_paths=PackedStringArray("player")]
+script = ExtResource("2_7mycd")
+player = NodePath("../CharacterBody3D")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="GameWorld" unique_id=1017674775]
+environment = SubResource("Environment_r3fl7")
+
+[node name="Bodies" type="Node3D" parent="GameWorld" unique_id=1918192625]
+
+[node name="Brightplasma System" type="Node3D" parent="GameWorld/Bodies" unique_id=1093483106]
+
+[node name="Brightplasma" parent="GameWorld/Bodies/Brightplasma System" unique_id=579400168 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10510.021, 3002.9507, 5400.1904)
+planet_data = SubResource("Resource_htxhm")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="GameWorld/Bodies/Brightplasma System/Brightplasma" unique_id=701346807]
+light_energy = 7.921
+light_indirect_energy = 3.139
+light_size = 0.426
+light_cull_mask = 4294966273
+shadow_enabled = true
+shadow_bias = 6.783
+omni_range = 90000.0
+omni_attenuation = 0.109
+
+[node name="Corona" type="MeshInstance3D" parent="GameWorld/Bodies/Brightplasma System/Brightplasma" unique_id=1516527968]
+transform = Transform3D(7000, 0, 0, 0, 7000, 0, 0, 0, 7000, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_kek77")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_4c57u")
+
+[node name="Firock" parent="GameWorld/Bodies/Brightplasma System" unique_id=1667295945 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 0.16160376, -0.98685575, 0, 0.98685575, 0.16160376, 14309.487, 1927.9585, -741.4824)
+planet_data = SubResource("Resource_4lmeg")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="Pisskiln" parent="GameWorld/Bodies/Brightplasma System" unique_id=1094951183 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13460.783, 2580.7632, -3210.0234)
+planet_data = SubResource("Resource_2cqfq")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="Atmo" type="Node3D" parent="GameWorld/Bodies/Brightplasma System/Pisskiln" unique_id=746924792]
+transform = Transform3D(550, 0, 0, 0, 550, 0, 0, 0, 550, 0, 0, 0)
+
+[node name="AtmoInner" type="MeshInstance3D" parent="GameWorld/Bodies/Brightplasma System/Pisskiln/Atmo" unique_id=1455626565]
+material_override = SubResource("ShaderMaterial_5vw27")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="AtmoInner2" type="MeshInstance3D" parent="GameWorld/Bodies/Brightplasma System/Pisskiln/Atmo" unique_id=20104675]
+transform = Transform3D(0.91, 0, 0, 0, 0.91, 0, 0, 0, 0.91, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_4c57u")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="Waterland" parent="GameWorld/Bodies/Brightplasma System" unique_id=1382822654 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1784263, 0, 1.3145292)
+planet_data = SubResource("Resource_w48qg")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="Atmo" type="Node3D" parent="GameWorld/Bodies/Brightplasma System/Waterland" unique_id=1263033430]
+transform = Transform3D(550, 0, 0, 0, 550, 0, 0, 0, 550, -0.00020360947, 0, -7.605553e-05)
+
+[node name="AtmoInner" type="MeshInstance3D" parent="GameWorld/Bodies/Brightplasma System/Waterland/Atmo" unique_id=2110706923]
+material_override = SubResource("ShaderMaterial_272bh")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="Ring" type="MeshInstance3D" parent="GameWorld/Bodies/Brightplasma System/Waterland" unique_id=1613302171]
+transform = Transform3D(461.6417, 0.00038160238, -21.935572, -179.68802, 0.0008985042, 125.95705, 67.81648, -0.00021695551, 483.05878, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_jsnrv")
+cast_shadow = 2
+mesh = SubResource("TorusMesh_lggff")
+
+[node name="Slabofrock" parent="GameWorld/Bodies/Brightplasma System" unique_id=2144989123 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 996.23065, 600.42993, 685.8113)
+planet_data = SubResource("Resource_a6jrf")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="Rustdust" parent="GameWorld/Bodies/Brightplasma System" unique_id=1126307477 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6046.592, -2465.8125, -11240.38)
+planet_data = SubResource("Resource_cegan")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="Atmo" type="Node3D" parent="GameWorld/Bodies/Brightplasma System/Rustdust" unique_id=1697883570]
+transform = Transform3D(550, 0, 0, 0, 550, 0, 0, 0, 550, -0.00020360947, 0, -7.605553e-05)
+
+[node name="AtmoInner" type="MeshInstance3D" parent="GameWorld/Bodies/Brightplasma System/Rustdust/Atmo" unique_id=2114681188]
+transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_82xsv")
+mesh = SubResource("SphereMesh_imku0")
+
+[node name="Smallred System" type="Node3D" parent="GameWorld/Bodies" unique_id=1461209191]
+
+[node name="Smallred" parent="GameWorld/Bodies/Smallred System" unique_id=1705849130 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(0.97317564, 0, 0, 0, 0.97317564, 0, 0, 0, 0.97317564, 20000, 23818, 200000)
+planet_data = SubResource("Resource_d13ii")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="GameWorld/Bodies/Smallred System/Smallred" unique_id=2038262210]
+light_energy = 7.921
+light_indirect_energy = 3.139
+light_size = 0.426
+light_cull_mask = 4294966273
+shadow_enabled = true
+shadow_bias = 6.783
+omni_range = 90000.0
+omni_attenuation = 0.109
+
+[node name="Corona" type="MeshInstance3D" parent="GameWorld/Bodies/Smallred System/Smallred" unique_id=2010205667]
+transform = Transform3D(7000, 0, 0, 0, 7000, 0, 0, 0, 7000, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_1u8w0")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_4c57u")
+
+[node name="Scaryblue System" type="Node3D" parent="GameWorld/Bodies" unique_id=1087947879]
+
+[node name="Scaryblue" parent="GameWorld/Bodies/Scaryblue System" unique_id=1711232594 node_paths=PackedStringArray("CanvLayer") instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154000, -50000, 40000)
+planet_data = SubResource("Resource_qsp4k")
+CanvLayer = NodePath("../../../../CanvasLayer")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="GameWorld/Bodies/Scaryblue System/Scaryblue" unique_id=1254446936]
+light_energy = 7.921
+light_indirect_energy = 3.139
+light_size = 0.426
+light_cull_mask = 4294966273
+shadow_enabled = true
+shadow_bias = 6.783
+omni_range = 90000.0
+omni_attenuation = 0.109
+
+[node name="Corona" type="MeshInstance3D" parent="GameWorld/Bodies/Scaryblue System/Scaryblue" unique_id=904082477]
+transform = Transform3D(15000, 0, 0, 0, 15000, 0, 0, 0, 15000, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_kq58d")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_4c57u")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1584240278]
+
+[node name="Container" type="Container" parent="CanvasLayer" unique_id=1906923878]
+offset_top = -3.0
+offset_right = 40.0
+offset_bottom = 37.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Container" unique_id=1912692376]
+layout_mode = 2
+text = "FPS"
+script = ExtResource("6_7mycd")
+
+[node name="Container2" type="Container" parent="CanvasLayer" unique_id=1582621223]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 277.00003
+offset_top = -17.0
+offset_right = 277.0
+offset_bottom = -17.0
+grow_horizontal = 2
+scale = Vector2(11.659672, 3.6185985)
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Container2" unique_id=1330705574]
+layout_mode = 2
+
+[node name="name" type="Label" parent="CanvasLayer/Container2/Panel" unique_id=2094859376]
+layout_mode = 0
+offset_top = 5.527002
+offset_right = 39.999996
+offset_bottom = 28.527002
+text = "Waterland"
+label_settings = SubResource("LabelSettings_7mycd")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="quote" type="Label" parent="CanvasLayer/Container2/Panel" unique_id=1153762716]
+layout_mode = 0
+offset_left = 1.200717
+offset_top = 22.937056
+offset_right = 74.200714
+offset_bottom = 45.937057
+scale = Vector2(0.27691364, 0.70011204)
+text = "Blue Everywhere"
+label_settings = SubResource("LabelSettings_272bh")
+horizontal_alignment = 1
